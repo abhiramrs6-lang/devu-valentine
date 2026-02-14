@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Devu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: url('background.jpg') no-repeat center center/cover;
+    font-family: 'Playfair Display', serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.4);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 20px 0;
+    max-width: 90%;
+}
+
+img {
+    width: 85%;
+    max-width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.25);
+    transition: opacity 0.8s ease;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #d4af37;
+    color: black;
+}
+
+#noBtn {
+    background-color: white;
+    color: black;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop playsinline preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+<h1>Kithu ❤️ Devu</h1>
+<img id="photo" src="pic1.jpg">
+<h2 id="question">Devu… did our first photo feel magical?</h2>
+
+<div>
+    <button id="yesBtn" onclick="nextQuestion()">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+</div>
+
+<script>
+let questions = [
+"Devu… did our first photo feel magical?",
+"Did you smile more because of me?",
+"Was that day one of your favorites?",
+"Do we look perfect together here?",
+"Did this moment feel special?",
+"Was I lucky to stand next to you?",
+"Did we create a memory that day?",
+"Does this picture make you blush?",
+"Are we growing beautifully together?",
+"Did you feel safe with me here?",
+"Is this your favorite version of us?",
+"Did this day bring us closer?",
+"Are we meant to build forever?",
+"Would you relive this moment again?",
+"Do you see forever when you see us?",
+"Will you be my Valentine? ❤️"
+];
+
+let photos = [
+"pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg",
+"pic5.jpg","pic6.jpg","pic7.jpg","pic8.jpg",
+"pic9.jpg","pic10.jpg","pic11.jpg","pic12.jpg",
+"pic13.jpg","pic14.jpg","pic15.jpg","pic16.jpg"
+];
+
+let index = 0;
+let musicStarted = false;
+let music = document.getElementById("bgMusic");
+
+// 🎬 Cinematic music start (mobile safe)
+function startMusic() {
+    if (!musicStarted) {
+        music.volume = 0;
+        let playPromise = music.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                musicStarted = true;
+                let fade = setInterval(() => {
+                    if (music.volume < 0.9) {
+                        music.volume += 0.05;
+                    } else {
+                        clearInterval(fade);
+                    }
+                }, 200);
+            }).catch(error => {
+                console.log("Autoplay blocked until first tap (Android rule)");
+            });
+        }
+    }
+}
+
+// Start music on first interaction
+document.body.addEventListener("click", startMusic, { once: true });
+document.body.addEventListener("touchstart", startMusic, { once: true });
+
+function nextQuestion() {
+    startMusic(); // ensure music starts
+
+    index++;
+
+    if(index < questions.length){
+        let photo = document.getElementById("photo");
+        photo.style.opacity = 0;
+
+        setTimeout(() => {
+            document.getElementById("question").innerText = questions[index];
+            photo.src = photos[index];
+            photo.style.opacity = 1;
+        }, 400);
+
+    } else {
+        document.querySelector(".overlay").innerHTML = `
+        <h1 style="font-family:'Great Vibes',cursive;font-size:60px;">She Said YES ❤️</h1>
+        <h2>Forever Yours,<br>Kithu 💖</h2>
+        `;
+        // Music continues
+    }
+}
+
+// Moving "No" button
+let noBtn = document.getElementById("noBtn");
+function moveButton(){
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+</script>
+
+</body>
+</html>
